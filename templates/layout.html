@@ -151,16 +151,17 @@
         <button type="submit" id="scrape-btn">Scrape</button>
       </form>
 
+      <div class="loader"></div>
+
       <div class="results-section">
-        <label for="results">Results:</label>
-        <textarea
-          id="results"
-          readonly
-        >
-            {% block content %} 
-            {% endblock %}
-        </textarea>
+        <p>
+          {% block content %} 
+            Your results will appear here...
+          {% endblock %}
+        </p>
       </div>
     </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
   </body>
 </html>

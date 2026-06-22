@@ -46,18 +46,16 @@ def write_to_csv(data):
     with open('results.csv', 'w', encoding='utf-8') as f:
         f.write(data)
 
-def filter_by_title(keyword):
-    books = pd.read_csv("results.csv")
+def filter_by_title(books, keyword):
+
     filtered_books = books[books['Title'].str.contains(keyword, case=False, na=False)]
     return filtered_books.to_csv(index=False)
 
-def filter_by_price(min_price, max_price):
-    books = pd.read_csv('results.csv')
+def filter_by_price(books, min_price, max_price):
     filtered_books = books[books['Price'].str.replace('£', '').astype(float).between(float(min_price), float(max_price))]
     return filtered_books.to_csv(index=False)
 
-def filter_by_stock(availability):
-    books = pd.read_csv('results.csv')
+def filter_by_stock(books, availability):
     if availability == 'In Stock':
         filtered_books = books[books['Availability'].str.contains('In stock', case=False, na=False)]
     else:

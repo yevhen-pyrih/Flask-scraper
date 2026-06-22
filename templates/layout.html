@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Scraper</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="white-strip-container">
+      <h1>Books to Scrape</h1>
+
+      <form id="scraper-form" action="/submit" method="POST">
+        <div class="form-section">
+          <label for="category">Choose a category:</label>
+          <select id="category" name="category">
+            <option value="all">All</option>
+            <option value="travel">Travel</option>
+            <option value="mystery">Mystery</option>
+            <option value="historical-fiction">Historical Fiction</option>
+            <option value="sequential-art">Sequential Art</option>
+            <option value="classics">Classics</option>
+            <option value="philosophy">Philosophy</option>
+            <option value="romance">Romance</option>
+            <option value="womens-fiction">Womens Fiction</option>
+            <option value="fiction">Fiction</option>
+            <option value="childrens">Childrens</option>
+            <option value="religion">Religion</option>
+            <option value="nonfiction">Nonfiction</option>
+            <option value="music">Music</option>
+            <option value="default">Default</option>
+            <option value="science-fiction">Science Fiction</option>
+            <option value="sports-and-games">Sports and Games</option>
+            <option value="add-a-comment">Add a comment</option>
+            <option value="fantasy">Fantasy</option>
+            <option value="new-adult">New Adult</option>
+            <option value="young-adult">Young Adult</option>
+            <option value="science">Science</option>
+            <option value="poetry">Poetry</option>
+            <option value="paranormal">Paranormal</option>
+            <option value="art">Art</option>
+            <option value="psychology">Psychology</option>
+            <option value="autobiography">Autobiography</option>
+            <option value="parenting">Parenting</option>
+            <option value="adult-fiction">Adult Fiction</option>
+            <option value="humor">Humor</option>
+            <option value="horror">Horror</option>
+            <option value="history">History</option>
+            <option value="food-and-drink">Food and Drink</option>
+            <option value="christian-fiction">Christian Fiction</option>
+            <option value="business">Business</option>
+            <option value="biography">Biography</option>
+            <option value="thriller">Thriller</option>
+            <option value="contemporary">Contemporary</option>
+            <option value="spirituality">Spirituality</option>
+            <option value="academic">Academic</option>
+            <option value="self-help">Self Help</option>
+            <option value="historical">Historical</option>
+            <option value="christian">Christian</option>
+            <option value="suspense">Suspense</option>
+            <option value="short-stories">Short Stories</option>
+            <option value="novels">Novels</option>
+            <option value="health">Health</option>
+            <option value="politics">Politics</option>
+            <option value="cultural">Cultural</option>
+            <option value="erotica">Erotica</option>
+            <option value="crime">Crime</option>
+          </select>
+        </div>
+
+        <div class="limits-section">
+          <div class="filter-block">
+            <input
+              type="checkbox"
+              id="check-title"
+              name="limit_title"
+              class="css-toggle"
+            />
+            <label for="check-title" class="checkbox-label">Limit Title</label>
+
+            <div class="hidden-fields title-fields">
+              <input
+                type="text"
+                id="title-text"
+                name="title_keyword"
+                placeholder="Enter title keywords..."
+              />
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <input
+              type="checkbox"
+              id="check-price"
+              name="limit_price"
+              class="css-toggle"
+            />
+            <label for="check-price" class="checkbox-label">Limit Price</label>
+
+            <div class="hidden-fields price-fields">
+              <input
+                type="number"
+                id="min-price"
+                name="min-price"
+                placeholder="Min $"
+                min="0"
+                step="0.01"
+              />
+              <span> - </span>
+              <input
+                type="number"
+                id="max-price"
+                name="max-price"
+                placeholder="Max $"`
+                min="0"
+                step="0.01"
+              />
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <input
+              type="checkbox"
+              id="check-stock"
+              name="limit_stock"
+              class="css-toggle"
+            />
+            <label for="check-stock" class="checkbox-label">Limit Stock</label>
+
+            <div class="hidden-fields stock-fields">
+              <label class="radio-label">
+                <input
+                  type="radio"
+                  name="availability"
+                  value="in_stock"
+                  checked
+                />
+                In Stock
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="availability" value="out_of_stock" />
+                Out of Stock
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="scrape-btn">Scrape</button>
+      </form>
+
+      <div class="results-section">
+        <label for="results">Results:</label>
+        <textarea
+          id="results"
+          readonly
+        >
+            {% block content %} 
+            {% endblock %}
+        </textarea>
+      </div>
+    </div>
+  </body>
+</html>
